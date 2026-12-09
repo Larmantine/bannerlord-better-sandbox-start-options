@@ -1,0 +1,35 @@
+{
+  "_comment": "One place for paths and worker tools. Edit this file, not the scripts. No worker CLI is assigned yet (docs/RULES.md roles): add entries to worker_commands and tools when the owner assigns one; see C:/Projects/agent-harness-v2/scripts/harness_config.json for the shape.",
+  "paths": {
+    "state": "docs/STATE.md",
+    "principles_index": "docs/principles/README.md",
+    "retros_dir": ".claude/retros",
+    "hook_state_dir": ".claude/hook-state",
+    "usage_csv": "docs/dev-stats/usage.csv",
+    "artifacts_dir": "artifacts",
+    "decisions_ledger": ".claude/decisions/ledger.md",
+    "decisions_index": ".claude/decisions/INDEX.md"
+  },
+  "wrapper": "scripts/run_agent.py",
+  "quota_warn_percent": 50,
+  "quota_cache_minutes": 30,
+  "paperwork_files": [
+    "docs/STATE.md",
+    "docs/progress-log.md"
+  ],
+  "paperwork_globs": [
+    ".claude/retros/*.md"
+  ],
+  "non_code_prefixes": [
+    "docs/",
+    ".claude/",
+    "artifacts/"
+  ],
+  "non_code_suffixes": [
+    ".md",
+    ".csv",
+    ".txt"
+  ],
+  "worker_commands": [],
+  "tools": {}
+}

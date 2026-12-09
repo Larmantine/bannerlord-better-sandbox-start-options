@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="Better Sandbox Start Options" />
+  <Id value="BetterSandboxStartOptions" />
+  <Version value="v0.9.0" />
+  <DefaultModule value="false" />
+  <ModuleCategory value="Singleplayer" />
+  <ModuleType value="Community" />
+  <!-- Load after Sandbox and the optional NavalDLC: start option providers run in module load order,
+       and ours must see (and may extend) the vanilla and War Sails options. See docs/notes/api-facts-1.5.7.md#2-provider-discovery-and-order. -->
+  <DependedModules>
+    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false" />
+    <DependedModule Id="SandBoxCore" DependentVersion="v1.5.7" Optional="false" />
+    <DependedModule Id="Sandbox" DependentVersion="v1.5.7" Optional="false" />
+    <DependedModule Id="NavalDLC" Optional="true" />
+  </DependedModules>
+  <!-- BLSE / BUTR ModuleManager ordering. The native loader ignores this block. -->
+  <DependedModuleMetadatas>
+    <DependedModuleMetadata id="Native" order="LoadBeforeThis" />
+    <DependedModuleMetadata id="SandBoxCore" order="LoadBeforeThis" />
+    <DependedModuleMetadata id="Sandbox" order="LoadBeforeThis" />
+    <DependedModuleMetadata id="NavalDLC" order="LoadBeforeThis" optional="true" />
+  </DependedModuleMetadatas>
+  <SubModules>
+    <SubModule>
+      <Name value="BetterSandboxStartOptions" />
+      <DLLName value="BetterSandboxStartOptions.dll" />
+      <SubModuleClassType value="SandboxStartCustomization.SubModule" />
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+        <Tag key="IsNoRenderModeElement" value="false" />
+      </Tags>
+    </SubModule>
+  </SubModules>
+</Module>

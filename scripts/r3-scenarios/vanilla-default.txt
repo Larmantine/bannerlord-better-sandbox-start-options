@@ -1,0 +1,14 @@
+# Default Start with no SSC option: the vanilla start and no popup (invariant 1; a proxy that checks outcome numbers).
+# Vanilla values: facts section 6 (default: gold 1,000 from creation, no companions) and section 7 (clan tier 0).
+setup.culture = empire
+option.Seed = 1001
+expect.start_type.default = 1
+expect.report_lines = 0
+expect.gold = 1000
+expect.clan_tier = 0
+expect.companions = 0
+expect.spouse = 0
+expect.children = 0
+expect.siblings = 0
+expect.father = 0
+expect.mother = 0

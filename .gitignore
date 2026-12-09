@@ -1,0 +1,16 @@
+artifacts/
+.claude/hook-state/
+.obsidian/
+__pycache__/
+*.pyc
+bin/
+obj/
+dist/
+build/
+node_modules/
+.env
+.env.*
+.vs/
+*.user
+TestResults/
+.claude/settings.local.json

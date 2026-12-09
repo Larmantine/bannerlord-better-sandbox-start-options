@@ -1,0 +1,12 @@
+# Trader with 0 companions. Vanilla Trader gives 2 companions and one leads the caravan (facts section 6). A party
+# leader is never released, so one companion leaves and the caravan leader stays, with a "kept" line.
+setup.culture = aserai
+option.Seed = 1005
+option.StartType = trader
+option.SSC_Companions = ssc_companions_0
+expect.start_type.trader = 1
+expect.companions = 1
+expect.report.str_ssc_report_companion_released = 1
+expect.report.str_ssc_report_companions_kept = 1
+expect.report.str_ssc_report_ignored = 0
+expect.report.str_ssc_report_error = 0

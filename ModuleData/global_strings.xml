@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sandbox Start Customization texts. Ids follow the vanilla ASO naming (docs/notes/api-facts-1.5.7.md section 4). -->
+<strings>
+	<string id="str_campaign_starting_options_category_name.SSC_Household" text="{=ssc_cat_household}Household" />
+	<string id="str_campaign_starting_options_category_name.SSC_Holdings" text="{=ssc_cat_holdings}Holdings" />
+	<string id="str_campaign_starting_options_category_name.SSC_Means" text="{=ssc_cat_means}Means" />
+	<string id="str_campaign_starting_options_name.SSC_UnlockAllStarts" text="{=ssc_name_unlockallstarts}Unlock all start types" />
+	<string id="str_campaign_starting_options_description.SSC_UnlockAllStarts" text="{=ssc_desc_unlockallstarts}King, Vassal, Mercenary and Fleet Admiral can be chosen without a finished playthrough. Off: the vanilla locks and their hints stay." />
+	<string id="str_campaign_starting_options_name.SSC_Companions" text="{=ssc_name_companions}Companions" />
+	<string id="str_campaign_starting_options_description.SSC_Companions" text="{=ssc_desc_companions}The total of wanderer companions in your clan at the start. &quot;Vanilla&quot; keeps what your start type gives. Fewer releases the newest ones, never one who leads a party, such as a caravan leader. Counts above your clan's companion limit (clan tier + 3) are disabled." />
+	<string id="str_campaign_starting_options_name.SSC_Spouse" text="{=ssc_name_spouse}Start married" />
+	<string id="str_campaign_starting_options_description.SSC_Spouse" text="{=ssc_desc_spouse}A spouse of the other sex from your culture joins your clan and your party. Children need a spouse." />
+	<string id="str_campaign_starting_options_name.SSC_Children" text="{=ssc_name_children}Children" />
+	<string id="str_campaign_starting_options_description.SSC_Children" text="{=ssc_desc_children}Your children with your spouse. They live at your home settlement. Ages run from 1 up to the younger parent's age minus 18, so you must be at least 19." />
+	<string id="str_campaign_starting_options_name.SSC_Siblings" text="{=ssc_name_siblings}Siblings" />
+	<string id="str_campaign_starting_options_description.SSC_Siblings" text="{=ssc_desc_siblings}Brothers and sisters in your clan, ages within 10 years of yours. Adults join your party. The family tree links them to you through two late parents." />
+	<string id="str_campaign_starting_options_name.SSC_Towns" text="{=ssc_name_towns}Towns" />
+	<string id="str_campaign_starting_options_description.SSC_Towns" text='{=ssc_desc_towns}Only King and Vassal starts receive fiefs. Towns come from your kingdom, next to your other fiefs. "Vanilla" keeps what your start type gives. (King: 2 towns.) Fewer returns the rest to their previous owners.' />
+	<string id="str_campaign_starting_options_name.SSC_Castles" text="{=ssc_name_castles}Castles" />
+	<string id="str_campaign_starting_options_description.SSC_Castles" text='{=ssc_desc_castles}Only King and Vassal starts receive fiefs. Castles come from your kingdom, next to your other fiefs. "Vanilla" keeps what your start type gives. (Vassal: 1 castle.) Fewer returns the rest to their previous owners.' />
+	<string id="str_campaign_starting_options_name.SSC_Gold" text="{=ssc_name_gold}Gold" />
+	<string id="str_campaign_starting_options_description.SSC_Gold" text='{=ssc_desc_gold}Replaces the gold your start type gives. "Vanilla" keeps what your start type gives.' />
+	<string id="str_campaign_starting_options_name.SSC_ClanTier" text="{=ssc_name_clantier}Clan tier" />
+	<string id="str_campaign_starting_options_description.SSC_ClanTier" text="{=ssc_desc_clantier}Raises your clan tier through renown. &quot;Vanilla&quot; keeps what your start type gives. Tiers below the start type's minimum are disabled. The tier also sets how many companions you may choose." />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_vanilla" text="{=ssc_item_companions_vanilla}Vanilla" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_0" text="{=ssc_item_companions_0}0" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_1" text="{=ssc_item_companions_1}1" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_2" text="{=ssc_item_companions_2}2" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_3" text="{=ssc_item_companions_3}3" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_4" text="{=ssc_item_companions_4}4" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_5" text="{=ssc_item_companions_5}5" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_6" text="{=ssc_item_companions_6}6" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_7" text="{=ssc_item_companions_7}7" />
+	<string id="str_campaign_starting_options_item_name.ssc_companions_8" text="{=ssc_item_companions_8}8" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_0" text="{=ssc_sum_companions_0}Companions: 0" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_1" text="{=ssc_sum_companions_1}Companions: 1" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_2" text="{=ssc_sum_companions_2}Companions: 2" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_3" text="{=ssc_sum_companions_3}Companions: 3" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_4" text="{=ssc_sum_companions_4}Companions: 4" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_5" text="{=ssc_sum_companions_5}Companions: 5" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_6" text="{=ssc_sum_companions_6}Companions: 6" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_7" text="{=ssc_sum_companions_7}Companions: 7" />
+	<string id="str_campaign_starting_options_item_description.ssc_companions_8" text="{=ssc_sum_companions_8}Companions: 8" />
+	<string id="str_campaign_starting_options_item_name.ssc_children_0" text="{=ssc_item_children_0}0" />
+	<string id="str_campaign_starting_options_item_name.ssc_children_1" text="{=ssc_item_children_1}1" />
+	<string id="str_campaign_starting_options_item_name.ssc_children_2" text="{=ssc_item_children_2}2" />
+	<string id="str_campaign_starting_options_item_name.ssc_children_3" text="{=ssc_item_children_3}3" />
+	<string id="str_campaign_starting_options_item_name.ssc_children_4" text="{=ssc_item_children_4}4" />
+	<string id="str_campaign_starting_options_item_description.ssc_children_1" text="{=ssc_sum_children_1}Children: 1" />
+	<string id="str_campaign_starting_options_item_description.ssc_children_2" text="{=ssc_sum_children_2}Children: 2" />
+	<string id="str_campaign_starting_options_item_description.ssc_children_3" text="{=ssc_sum_children_3}Children: 3" />
+	<string id="str_campaign_starting_options_item_description.ssc_children_4" text="{=ssc_sum_children_4}Children: 4" />
+	<string id="str_campaign_starting_options_item_name.ssc_siblings_0" text="{=ssc_item_siblings_0}0" />
+	<string id="str_campaign_starting_options_item_name.ssc_siblings_1" text="{=ssc_item_siblings_1}1" />
+	<string id="str_campaign_starting_options_item_name.ssc_siblings_2" text="{=ssc_item_siblings_2}2" />
+	<string id="str_campaign_starting_options_item_name.ssc_siblings_3" text="{=ssc_item_siblings_3}3" />
+	<string id="str_campaign_starting_options_item_name.ssc_siblings_4" text="{=ssc_item_siblings_4}4" />
+	<string id="str_campaign_starting_options_item_description.ssc_siblings_1" text="{=ssc_sum_siblings_1}Siblings: 1" />
+	<string id="str_campaign_starting_options_item_description.ssc_siblings_2" text="{=ssc_sum_siblings_2}Siblings: 2" />
+	<string id="str_campaign_starting_options_item_description.ssc_siblings_3" text="{=ssc_sum_siblings_3}Siblings: 3" />
+	<string id="str_campaign_starting_options_item_description.ssc_siblings_4" text="{=ssc_sum_siblings_4}Siblings: 4" />
+	<string id="str_campaign_starting_options_item_name.ssc_towns_vanilla" text="{=ssc_item_towns_vanilla}Vanilla" />
+	<string id="str_campaign_starting_options_item_name.ssc_towns_0" text="{=ssc_item_towns_0}0" />
+	<string id="str_campaign_starting_options_item_name.ssc_towns_1" text="{=ssc_item_towns_1}1" />
+	<string id="str_campaign_starting_options_item_name.ssc_towns_2" text="{=ssc_item_towns_2}2" />
+	<string id="str_campaign_starting_options_item_name.ssc_towns_3" text="{=ssc_item_towns_3}3" />
+	<string id="str_campaign_starting_options_item_name.ssc_towns_4" text="{=ssc_item_towns_4}4" />
+	<string id="str_campaign_starting_options_item_description.ssc_towns_0" text="{=ssc_sum_towns_0}Towns: 0" />
+	<string id="str_campaign_starting_options_item_description.ssc_towns_1" text="{=ssc_sum_towns_1}Towns: 1" />
+	<string id="str_campaign_starting_options_item_description.ssc_towns_2" text="{=ssc_sum_towns_2}Towns: 2" />
+	<string id="str_campaign_starting_options_item_description.ssc_towns_3" text="{=ssc_sum_towns_3}Towns: 3" />
+	<string id="str_campaign_starting_options_item_description.ssc_towns_4" text="{=ssc_sum_towns_4}Towns: 4" />
+	<string id="str_campaign_starting_options_item_name.ssc_castles_vanilla" text="{=ssc_item_castles_vanilla}Vanilla" />
+	<string id="str_campaign_starting_options_item_name.ssc_castles_0" text="{=ssc_item_castles_0}0" />
+	<string id="str_campaign_starting_options_item_name.ssc_castles_1" text="{=ssc_item_castles_1}1" />
+	<string id="str_campaign_starting_options_item_name.ssc_castles_2" text="{=ssc_item_castles_2}2" />
+	<string id="str_campaign_starting_options_item_name.ssc_castles_3" text="{=ssc_item_castles_3}3" />
+	<string id="str_campaign_starting_options_item_name.ssc_castles_4" text="{=ssc_item_castles_4}4" />
+	<string id="str_campaign_starting_options_item_description.ssc_castles_0" text="{=ssc_sum_castles_0}Castles: 0" />
+	<string id="str_campaign_starting_options_item_description.ssc_castles_1" text="{=ssc_sum_castles_1}Castles: 1" />
+	<string id="str_campaign_starting_options_item_description.ssc_castles_2" text="{=ssc_sum_castles_2}Castles: 2" />
+	<string id="str_campaign_starting_options_item_description.ssc_castles_3" text="{=ssc_sum_castles_3}Castles: 3" />
+	<string id="str_campaign_starting_options_item_description.ssc_castles_4" text="{=ssc_sum_castles_4}Castles: 4" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_vanilla" text="{=ssc_item_gold_vanilla}Vanilla" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_0" text="{=ssc_item_gold_0}0" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_1000" text="{=ssc_item_gold_1000}1,000" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_5000" text="{=ssc_item_gold_5000}5,000" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_10000" text="{=ssc_item_gold_10000}10,000" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_25000" text="{=ssc_item_gold_25000}25,000" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_50000" text="{=ssc_item_gold_50000}50,000" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_100000" text="{=ssc_item_gold_100000}100,000" />
+	<string id="str_campaign_starting_options_item_name.ssc_gold_250000" text="{=ssc_item_gold_250000}250,000" />
+	<string id="str_campaign_starting_options_item_description.ssc_gold_0" text="{=ssc_sum_gold_0}Gold: 0" />
+	<string id="str_campaign_starting_options_item_description.ssc_gold_1000" text="{=ssc_sum_gold_1000}Gold: 1,000" />
+	<string id="str_campaign_starting_options_item_description.ssc_gold_5000" text="{=ssc_sum_gold_5000}Gold: 5,000" />
+	<string id="str_campaign_starting_options_item_description.ssc_gold_10000" text="{=ssc_sum_gold_10000}Gold: 10,000" />
+	<string id="str_campaign_starting_options_item_description.ssc_gold_25000" text="{=ssc_sum_gold_25000}Gold: 25,000" />
+	<string id="str_campaign_starting_options_item_description.ssc_gold_50000" text="{=ssc_sum_gold_50000}Gold: 50,000" />
+	<string id="str_campaign_starting_options_item_description.ssc_gold_100000" text="{=ssc_sum_gold_100000}Gold: 100,000" />
+	<string id="str_campaign_starting_options_item_description.ssc_gold_250000" text="{=ssc_sum_gold_250000}Gold: 250,000" />
+	<string id="str_campaign_starting_options_item_name.ssc_clantier_vanilla" text="{=ssc_item_clantier_vanilla}Vanilla" />
+	<string id="str_campaign_starting_options_item_name.ssc_clantier_0" text="{=ssc_item_clantier_0}Tier 0" />
+	<string id="str_campaign_starting_options_item_name.ssc_clantier_1" text="{=ssc_item_clantier_1}Tier 1" />
+	<string id="str_campaign_starting_options_item_name.ssc_clantier_2" text="{=ssc_item_clantier_2}Tier 2" />
+	<string id="str_campaign_starting_options_item_name.ssc_clantier_3" text="{=ssc_item_clantier_3}Tier 3" />
+	<string id="str_campaign_starting_options_item_name.ssc_clantier_4" text="{=ssc_item_clantier_4}Tier 4" />
+	<string id="str_campaign_starting_options_item_name.ssc_clantier_5" text="{=ssc_item_clantier_5}Tier 5" />
+	<string id="str_campaign_starting_options_item_name.ssc_clantier_6" text="{=ssc_item_clantier_6}Tier 6" />
+	<string id="str_campaign_starting_options_item_description.ssc_clantier_0" text="{=ssc_sum_clantier_0}Clan tier: 0" />
+	<string id="str_campaign_starting_options_item_description.ssc_clantier_1" text="{=ssc_sum_clantier_1}Clan tier: 1" />
+	<string id="str_campaign_starting_options_item_description.ssc_clantier_2" text="{=ssc_sum_clantier_2}Clan tier: 2" />
+	<string id="str_campaign_starting_options_item_description.ssc_clantier_3" text="{=ssc_sum_clantier_3}Clan tier: 3" />
+	<string id="str_campaign_starting_options_item_description.ssc_clantier_4" text="{=ssc_sum_clantier_4}Clan tier: 4" />
+	<string id="str_campaign_starting_options_item_description.ssc_clantier_5" text="{=ssc_sum_clantier_5}Clan tier: 5" />
+	<string id="str_campaign_starting_options_item_description.ssc_clantier_6" text="{=ssc_sum_clantier_6}Clan tier: 6" />
+	<string id="str_ssc_reason_holdings" text="{=ssc_reason_holdings}Only King and Vassal starts receive fiefs." />
+	<string id="str_ssc_reason_clan_tier" text="{=ssc_reason_clan_tier}This start type begins at clan tier {TIER} or higher." />
+	<string id="str_ssc_reason_companion_cap" text="{=ssc_reason_companion_cap}At clan tier {TIER} your clan can have at most {CAP} companions." />
+	<string id="str_ssc_report_title" text="{=ssc_report_title}Your start" />
+	<string id="str_ssc_report_close" text="{=ssc_report_close}Continue" />
+	<string id="str_ssc_report_companions_in_settlement" text="{=ssc_report_companions_in_settlement}Companions kept: {COUNT}. They cannot leave while you are inside a settlement." />
+	<string id="str_ssc_report_ignored" text="{=ssc_report_ignored}{OPTION} was ignored: the saved value does not fit this start." />
+	<string id="str_ssc_report_gold" text="{=ssc_report_gold}Gold: {GOLD}." />
+	<string id="str_ssc_report_clan_tier" text="{=ssc_report_clan_tier}Clan tier: {TIER}." />
+	<string id="str_ssc_report_clan_tier_kept" text="{=ssc_report_clan_tier_kept}Clan tier stays {TIER}: your start already gave more than you chose." />
+	<string id="str_ssc_report_fief_granted" text="{=ssc_report_fief_granted}{FIEF} is now yours." />
+	<string id="str_ssc_report_fief_returned" text="{=ssc_report_fief_returned}{FIEF} went back to {CLAN}." />
+	<string id="str_ssc_report_towns_kept" text="{=ssc_report_towns_kept}Towns kept: {COUNT}. They had no previous owner to go back to." />
+	<string id="str_ssc_report_castles_kept" text="{=ssc_report_castles_kept}Castles kept: {COUNT}. They had no previous owner to go back to." />
+	<string id="str_ssc_report_towns_short" text="{=ssc_report_towns_short}Towns short: {COUNT}. Your kingdom had no more towns to give." />
+	<string id="str_ssc_report_castles_short" text="{=ssc_report_castles_short}Castles short: {COUNT}. Your kingdom had no more castles to give." />
+	<string id="str_ssc_report_home_moved" text="{=ssc_report_home_moved}Your clan's home is now {FIEF}." />
+	<string id="str_ssc_report_companion_released" text="{=ssc_report_companion_released}{NAME} left your clan." />
+	<string id="str_ssc_report_companions_kept" text="{=ssc_report_companions_kept}Companions kept: {COUNT}. They lead parties, such as a caravan." />
+	<string id="str_ssc_report_companion_joined" text="{=ssc_report_companion_joined}{NAME} joined your party." />
+	<string id="str_ssc_report_companions_short" text="{=ssc_report_companions_short}Companions short: {COUNT}. No more free wanderers were found." />
+	<string id="str_ssc_report_spouse" text="{=ssc_report_spouse}You are married to {NAME}." />
+	<string id="str_ssc_report_spouse_exists" text="{=ssc_report_spouse_exists}You already have a spouse, so no spouse or children were added." />
+	<string id="str_ssc_report_marriage_refused" text="{=ssc_report_marriage_refused}The game's marriage rules refused {NAME}, so no children were added." />
+	<string id="str_ssc_report_child" text="{=ssc_report_child}Your child {NAME}, aged {AGE}, lives at your home." />
+	<string id="str_ssc_report_children_too_young" text="{=ssc_report_children_too_young}No children: you and your spouse must be at least {AGE}." />
+	<string id="str_ssc_report_sibling" text="{=ssc_report_sibling}Your sibling {NAME}, aged {AGE}." />
+	<string id="str_ssc_report_parents" text="{=ssc_report_parents}Your late parents, {FATHER} and {MOTHER}, are in the family tree." />
+	<string id="str_ssc_report_family_skipped" text="{=ssc_report_family_skipped}Family members not created: {COUNT}. No lord template fits your culture." />
+	<string id="str_ssc_report_error" text="{=ssc_report_error}The start was not fully applied because of an error: {ERROR}" />
+</strings>

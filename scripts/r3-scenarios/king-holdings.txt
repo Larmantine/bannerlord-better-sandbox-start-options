@@ -1,0 +1,19 @@
+# King start with more fiefs, more gold and the top clan tier. Vanilla King gives 2 towns, 4 companions, tier 5 (facts
+# section 6). The King item is locked until a King playthrough is done, so the unlock option is on.
+setup.culture = sturgia
+option.Seed = 1004
+option.SSC_UnlockAllStarts = true
+option.StartType = king
+option.SSC_Towns = ssc_towns_3
+option.SSC_Castles = ssc_castles_3
+option.SSC_Gold = ssc_gold_100000
+option.SSC_ClanTier = ssc_clantier_6
+option.SSC_Companions = ssc_companions_5
+expect.start_type.king = 1
+expect.towns = 3
+expect.castles = 3
+expect.gold = 100000
+expect.clan_tier = 6
+expect.companions = 5
+expect.report.str_ssc_report_ignored = 0
+expect.report.str_ssc_report_error = 0

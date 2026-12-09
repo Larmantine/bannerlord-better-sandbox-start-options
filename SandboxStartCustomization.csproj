@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>BetterSandboxStartOptions</AssemblyName>
+    <RootNamespace>SandboxStartCustomization</RootNamespace>
+    <Version>0.9.0</Version>
+    <GameVersion>1.5.7.125802</GameVersion>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <!-- D-010: the pdb ships, so stack traces and the pdb name /_/ instead of this folder. -->
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=/_/</PathMap>
+    <!-- Bannerlord loads module assemblies from bin\Win64_Shipping_Client\ next to SubModule.xml. -->
+    <OutputPath>bin\Win64_Shipping_Client\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ModuleId>BetterSandboxStartOptions</ModuleId>
+    <DeployToGame Condition="'$(DeployToGame)' == ''">false</DeployToGame>
+    <BannerlordGameDir Condition="'$(BannerlordGameDir)' == ''">$(BANNERLORD_GAME_DIR)</BannerlordGameDir>
+    <BannerlordGameDir Condition="'$(BannerlordGameDir)' != ''">$([MSBuild]::EnsureTrailingSlash('$(BannerlordGameDir)'))</BannerlordGameDir>
+    <BannerlordModuleDeployDir Condition="'$(BannerlordGameDir)' != ''">$(BannerlordGameDir)Modules\$(ModuleId)\</BannerlordModuleDeployDir>
+    <SandBoxBinDir>$(BannerlordGameDir)Modules\SandBox\bin\Win64_Shipping_Client\</SandBoxBinDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile-time references only: the game supplies TaleWorlds.* at runtime. -->
+    <PackageReference Include="Bannerlord.ReferenceAssemblies.Core" Version="$(GameVersion)" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="Bannerlord.ReferenceAssemblies.Native" Version="$(GameVersion)" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The SandBox module assemblies are not in the reference packages. Compile against the installed game; never copy them. -->
+    <Reference Include="SandBox">
+      <HintPath>$(SandBoxBinDir)SandBox.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="SubModule.xml" CopyToOutputDirectory="Never" />
+    <!-- artifacts\ holds decompiled game sources for research: they must never compile into the mod. -->
+    <Compile Remove="bin\**;obj\**;artifacts\**;SandboxStartCustomization.Tests\**" />
+    <None Remove="bin\**;obj\**;artifacts\**;SandboxStartCustomization.Tests\**" />
+  </ItemGroup>
+
+  <Target Name="CheckBannerlordGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(BannerlordGameDir)' == '' Or !Exists('$(SandBoxBinDir)SandBox.dll')"
+           Text="Set BANNERLORD_GAME_DIR (or pass -p:BannerlordGameDir=...) to a Bannerlord 1.5.7 install. SandBox.dll was not found in '$(SandBoxBinDir)'." />
+  </Target>
+
+  <Target Name="DeployBannerlordModule" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
+    <PropertyGroup>
+      <_DeployBinDir>$(BannerlordModuleDeployDir)bin\Win64_Shipping_Client\</_DeployBinDir>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(BannerlordModuleDeployDir);$(_DeployBinDir)" />
+
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\SubModule.xml" DestinationFiles="$(BannerlordModuleDeployDir)SubModule.xml" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(_DeployBinDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(_DeployBinDir)" SkipUnchangedFiles="true" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+
+    <ItemGroup>
+      <_ModuleDataFiles Include="$(MSBuildProjectDirectory)\ModuleData\**\*" Condition="Exists('$(MSBuildProjectDirectory)\ModuleData')" />
+      <_GuiFiles Include="$(MSBuildProjectDirectory)\GUI\**\*" Condition="Exists('$(MSBuildProjectDirectory)\GUI')" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_ModuleDataFiles)" DestinationFiles="@(_ModuleDataFiles->'$(BannerlordModuleDeployDir)ModuleData\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(_ModuleDataFiles)' != ''" />
+    <Copy SourceFiles="@(_GuiFiles)" DestinationFiles="@(_GuiFiles->'$(BannerlordModuleDeployDir)GUI\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(_GuiFiles)' != ''" />
+
+    <Message Importance="high" Text="Deployed $(ModuleId) to $(BannerlordModuleDeployDir)" />
+  </Target>
+
+</Project>
