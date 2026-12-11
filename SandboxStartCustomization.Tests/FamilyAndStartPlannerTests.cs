@@ -36,7 +36,7 @@ namespace SandboxStartCustomization.Tests
         {
             var report = new StartReport();
 
-            FamilyPlan plan = FamilyPlanner.Plan(true, 3, 0, new PlayerInfo(30, false, true, false, ComingOfAge), new SeededRandom(1), report);
+            FamilyPlan plan = FamilyPlanner.Plan(StartGear.Creation, true, 3, 0, new PlayerInfo(30, false, true, false, ComingOfAge), new SeededRandom(1), report);
 
             Assert.Null(plan.Spouse);
             Assert.Empty(plan.Children);
@@ -72,7 +72,7 @@ namespace SandboxStartCustomization.Tests
         {
             var report = new StartReport();
 
-            FamilyPlan plan = FamilyPlanner.Plan(true, 2, 0, Player(18), new SeededRandom(3), report);
+            FamilyPlan plan = FamilyPlanner.Plan(StartGear.Creation, true, 2, 0, Player(18), new SeededRandom(3), report);
 
             Assert.NotNull(plan.Spouse);
             Assert.Empty(plan.Children);
@@ -133,7 +133,7 @@ namespace SandboxStartCustomization.Tests
         [Fact]
         public void A_player_with_parents_gets_no_new_parents()
         {
-            FamilyPlan plan = FamilyPlanner.Plan(false, 0, 2, new PlayerInfo(30, false, false, true, ComingOfAge), new SeededRandom(9), new StartReport());
+            FamilyPlan plan = FamilyPlanner.Plan(StartGear.Creation, false, 0, 2, new PlayerInfo(30, false, false, true, ComingOfAge), new SeededRandom(9), new StartReport());
 
             Assert.Equal(2, plan.Siblings.Count);
             Assert.Empty(plan.Parents);
@@ -150,7 +150,7 @@ namespace SandboxStartCustomization.Tests
 
         private static FamilyPlan Plan(bool spouse, int children, int siblings, PlayerInfo player, uint seed = 42)
         {
-            return FamilyPlanner.Plan(spouse, children, siblings, player, new SeededRandom(seed), new StartReport());
+            return FamilyPlanner.Plan(StartGear.Creation, spouse, children, siblings, player, new SeededRandom(seed), new StartReport());
         }
 
         private static PlayerInfo Player(int age, bool isFemale = false)

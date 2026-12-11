@@ -52,6 +52,28 @@ namespace SandboxStartCustomization.Core
             return startType == King || startType == Vassal || startType == Mercenary || startType == FleetAdmiral;
         }
 
+        /// <summary>
+        /// The gear vanilla gives the player in this start (facts section 16), which relatives follow (D-013).
+        /// Vanilla's start switch has no case for an unknown id, so such a player keeps the creation gear.
+        /// </summary>
+        public static StartGear Gear(string startType)
+        {
+            switch (Normalize(startType))
+            {
+                case Beggar:
+                    return StartGear.Beggar;
+                case Trader:
+                case MerchantVenturer:
+                    return StartGear.Notable;
+                case Vassal:
+                case King:
+                case FleetAdmiral:
+                    return StartGear.Lord;
+                default:
+                    return StartGear.Creation;
+            }
+        }
+
         /// <summary>Start types whose towns and castles SSC may change (D-003).</summary>
         public static bool AllowsHoldings(string startType)
         {

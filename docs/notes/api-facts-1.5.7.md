@@ -171,3 +171,75 @@ Sources: `artifacts/decompiled/` (`FileHelper`, `PlatformFileHelperPC`, `Platfor
 - `FileHelper.AppendLineToFileString(path, data)` creates the folder, appends `"\n" + data` as UTF-8, catches every exception and returns a `SaveResult` (`PlatformFileHelperPC.cs:73-88`). `GetFiles(folder, pattern, SearchOption)` returns an empty array for a missing folder and **null** after an error (`:245-276`). Also `DeleteFile`, `FileExists`, `GetFileFullPath`.
 - Active modules: `TaleWorlds.ModuleManager.ModuleHelper.GetActiveModules()` gives `ModuleInfo` (`Id`, `Version`, `IsActive`, `FolderPath`). The save header writes `Id` and `Version` of each (`Campaign.cs:1734`).
 - The project deploys to `Modules\$(ModuleId)\` (`SandboxStartCustomization.csproj`, target `DeployBannerlordModule`), with `SubModule.xml`, the DLL, the pdb when present and `ModuleData\`.
+
+## 16. Equipment (D-013)
+
+Researched 2026-12-11 by the `gear-tier-research` workflow: 4 readers, 4 adversarial checkers; refuted claims were corrected.
+
+- **Hero sets.**
+  - A hero has three saved sets: battle, civilian and stealth (`SaveableProperty` 210, 220, 881; `Hero.cs:212-226`).
+  - Each set has 12 slots: Weapon0-3 (0-3), the banner slot 4, Head 5, Body 6, Leg 7, Gloves 8, Cape 9, Horse 10, HorseHarness 11 (`EquipmentIndex`).
+  - When a field is null, the getters return the shared `Campaign.Current.DeadBattleEquipment` / `DeadCivilianEquipment` (`Hero.cs:222-224`, `Campaign.cs:476-478`).
+  - `Equipment`, `EquipmentElement`, `ItemObject` and `ItemModifier` are vanilla saved types (`SaveableCoreTypeDefiner`). So writing vanilla items into a hero's sets needs no saved type of ours.
+- **Assigning gear.**
+  - `Helpers.EquipmentHelper.AssignHeroEquipmentFromEquipment(hero, src)` picks the hero's set by `src`'s type (stealth, civilian, else battle). It copies all 12 slots with item and modifier (`EquipmentHelper.cs:8-16`).
+  - Slot writes are not validated (`Equipment` indexer).
+  - Roster and template sets are shared objects; never write into them (`MBEquipmentRoster.cs:110-119`, `BasicCharacterObject.cs:173-210`). Vanilla clones before it assigns (`Equipment.Clone`).
+- **Creating a hero.**
+  - `CreateSpecialHero`, `CreateChild` and `CreateBasicHero` clone a random battle, civilian and stealth set from the template's roster in the `Hero` constructor, with the global `MBRandom` (`Hero.cs:1309-1314, 2306-2353`).
+  - `InitializeHeroFromSettings` keeps those sets for adults. A minor gets a culture `IsLordTemplate|IsChildEquipmentTemplate` civilian set and a battle copy of it (`DefaultHeroCreationModel.cs:326-344`). `OnHeroCreated` then fires (`HeroCreator.cs:341-345`).
+  - `CharacterObject.CreateFrom` shares the template's roster.
+  - Late parents created dead by `CreateBasicHero(isAlive: false)` never run `OnDeath`, so they keep their cloned sets (`Hero.cs:1547-1552, 2020-2031`).
+- **Templates stay lords.** The template sets the occupation (`Hero.cs:2322`), and marriage needs `IsLord` (`DefaultMarriageModel.cs:145`). So gear that fits the start is written onto the created hero; a commoner template cannot be used instead.
+- **The player's start gear (index 8; section 6)**, in `CampaignAdvancedStartingPlayerOptionsCampaignBehavior`:
+  - `king`: `GetSuitableEquipmentSet(..., IsKingdomRulerTemplate, ...)` (289-292). `vassal`: `IsLordTemplate` (312-315). `fleetadmiral`: the same as vassal (`NavalAdvancedStartingPlayerOptionsCampaignBehavior.cs:152-155`).
+  - `trader`: a random same-sex `kingdom.Culture.NotableTemplates` character; a random set from its `BattleEquipments` and one from its `CivilianEquipments`, cloned and assigned (372-377). `merchantventurer`: the same (Naval 196-216).
+  - `mercenary`, `outlaw` and `default`: no gear call (332-352, 385-434). The start switch (224-249) has no case for `default` or for an unknown id.
+  - `beggar`: clears all 12 slots of the three sets; puts `aso_beggar_robe` on Body in each, `aso_beggar_sword` in battle Weapon0 and `stealth_throwing_stone` in stealth Weapon2 (451-462).
+  - `GetSuitableEquipmentSet` needs an exact culture and flag match and has no fallback (542-564).
+- **Creation outfits.**
+  - Character creation gives the player `player_char_creation_<culture>_<equipmentId>_<f|m>`: the battle set is `DefaultEquipment`, the civilian set a random civilian set (`CharacterCreationCampaignBehavior.cs:174-178, 3484-3497`). A missing roster falls back to `player_char_creation_default` (3344-3348).
+  - Child and teen versions: `player_char_creation_childhood_age_<culture>_<equipmentId>_<f|m>` and `player_char_creation_education_age_...` (162-172).
+  - Vanilla builds the adult id from `SelectedTitleType`, `guard` by default. Its values are guard, retainer, mercenary, hunter, infantry, skirmisher, kern, bard, seafarer, artisan and vagabond (`CharacterCreationCampaignBehavior.cs:71-91, 2154-2159`; `NavalCharacterCreationCampaignBehavior.cs:73-90, 122-126`). Rosters exist for the backgrounds `6` (every culture) and `shipmaster` (War Sails), but no creation path reaches them: `shipmaster` is only a parent occupation (Naval 286). (Plan-check S5.)
+  - Official data: every main culture and War Sails' `nord` has rosters for both sexes. Other ids with the same prefix: `player_char_creation_<culture>`, `player_char_creation_show_<culture>`, `player_char_creation_default` (SandBox and NavalDLC `ModuleData`).
+  - Reachable adult rosters: 7-9 backgrounds per culture, body armor 2-16. Weapons are mostly T1-T2, with some T3: aserai `retainer` has `light_mace_t3`, nord `mercenary` has `nord_spear_javelin_1_t3`. The unreachable `6` rosters are heavier: vlandia's has `sleeveless_padded_coat` (18), and `vlandia_6_f` has `morningstar_mace_t3` (`sandbox_equipment_sets.xml:13336`).
+  - Childhood and education rosters: 114 of each with War Sails (74 in SandBox, 40 in NavalDLC).
+    - Each has exactly one set with no `equipmentType`, so it is a battle set (`MBEquipmentRoster.cs:96-105`).
+    - The set fills Body, mostly Leg, sometimes Head or Cape. It never has a weapon or a horse. Its body armor is at most 14 (battania farmer, `battania_woodland_outfit`; `sandbox_equipment_sets.xml:8341-8350, 9449`). (S3.)
+  - `MBEquipmentRoster.AllEquipments` returns the shared civilian `EmptyEquipment` for a roster with no sets (`MBEquipmentRoster.cs:12, 20-29`).
+- **Notables.**
+  - `CultureObject.NotableTemplates` has both sexes for the six main cultures and for nord (`spcultures.xml`, NavalDLC XSLT).
+  - Their battle sets come from `npc_armed_wanderer_equipment_template_<culture>`, their civilian sets from `npc_wanderer_equipment_template_<culture>`. Most carry a `sumpter_horse`.
+  - A character's battle sets are the union of every roster it names (`BasicCharacterObject.cs:387-412`), and many notables also name a roster of their own. Highest notable battle body armor per culture: empire 6, aserai 14, sturgia 16, vlandia 15, battania 12, khuzait 36, nord 22.
+    - Khuzait's 36 is the male `spc_notable_khuzait_0b` in `eastern_plated_leather`; khuzait women reach 12.
+    - Nord's 22 is `heavy_gambeson_armor`.
+    - Sources: `spspecialcharacters.xml:5881-5916`, `sandbox_equipment_sets.xml:1588`, `body_armors.xml:2408`. (S4.)
+- **Lord templates and ladies.**
+  - The male `lord_templates` are minor-faction leaders, and their battle armor can be light: vlandia 18 (Boar) or 22 (Brotherhood), battania 12, empire 5-33 (`spcultures.xml:2525-2542`; `sandbox_equipment_sets.xml:2378, 3143, 3839`).
+  - Female relatives are copies of living ladies (section 10). Vlandian lady sets run 25-50 (`vla_bat_template_lady`, lowest `mail_shirt` 25; `sandboxcore_equipment_sets.xml:12311`). Empire's `emp_bat_template_stoic` has a 22 set; khuzait runs 15-24. (S1.)
+- **Members used.**
+  - `EquipmentElement.Invalid` (`EquipmentElement.cs:11`).
+  - `AgeModel.HeroComesOfAge` (18) and `BecomeTeenagerAge` (14) (`AgeModel.cs:11`, `DefaultAgeModel.cs:37`).
+  - `ItemObject.ArmorComponent.BodyArmor` (`ArmorComponent.cs:75`). (S10.)
+- **Stealth set.**
+  - In a hideout ambush, a hero spawns in its stealth set when that set is not empty (`HideoutAmbushMissionController.cs:562-589`), so relatives in the party use it.
+  - A new hero gets the template's stealth sets, else the culture's `default_stealth_equipment_roster`: seax, falchion, throwing stone, cloth tunic, hood, boots, scarf (`Hero.cs:2325-2351`, `CharacterObject.cs:137-154`). (S9.)
+- **Trader's notable culture.** Vanilla `StartGameAsTrader` takes the notable from the culture of a random trade town's kingdom (`CampaignAdvancedStartingPlayerOptionsCampaignBehavior.cs:357-358, 372`), not the player's culture. The mod dresses relatives from the player's culture (D-013). (S21.)
+- **The sets always exist.** The `Hero` constructor fills all three sets for every new hero, with a `neutral_culture` fallback (`Hero.cs:2325-2352`). Only `OnDeath` clears them (`Hero.cs:2020-2031`, called from `KillCharacterAction.cs:167`); `CreateBasicHero(isAlive: false)` does not call it. A null stealth field falls back to `Campaign.Current.DefaultStealthEquipment`, the shared default set of `default_stealth_equipment_roster` (`Hero.cs:226`, `Campaign.cs:480, 1142`). (S12.)
+- **Randomness.** The `Hero` constructor picks sets with `GetRandomElement`, which uses `Game.Current.RandomGenerator`, not the campaign seed (`Extensions.cs:209-215`, `MBRandom.cs:16-28`).
+- **Beggar items.** `aso_beggar_robe`: body armor 1, leg armor 1 (SandBoxCore `items/body_armors.xml`); vanilla's beggar start gives it to both sexes. `aso_beggar_sword`: a crafted one-handed sword (SandBoxCore `weapons.xml`).
+- **Item sex flags.** Dresses are `NotUsableByMale`; only `battanian_savage_armor` is `NotUsableByFemale` (`body_armors.xml`). The pickers check only a roster's `IsFemaleTemplate`, so sources chosen by sex stay correct.
+- **Culture of a created relative.** `HeroCreator` sets `Culture` before the parents are linked, so a relative gets the template's original culture (`HeroCreator.cs:305`, `DefaultHeroCreationModel.cs:228-247`). With War Sails, a Nord player's relatives made from Sturgian templates are Sturgian. A gear rule must name its culture explicitly.
+- **Later changes.**
+  - Teen age (14): `AgingCampaignBehavior.OnHeroReachesTeenAge` replaces the civilian set of every hero, the player clan included, with `IsLordTemplate|IsTeenagerEquipmentTemplate` clothes (`AgingCampaignBehavior.cs:131-135, 213-221`). A hero created at 14 or older never gets them.
+  - Coming of age (18) re-dresses only heroes that are not `Active` (269-301). An active relative keeps its gear; one who is a prisoner, fugitive or traveling that day gets `IsLordTemplate` sets.
+  - No aging event fires when `IsLifeDeathCycleDisabled` (104).
+  - Other behaviors leave these relatives' gear alone:
+    - banners skip the player clan (`BannerCampaignBehavior.cs:161-171, 225-233`);
+    - `CompanionsCampaignBehavior` handles wanderers only;
+    - `MarriageAction` and `TeleportHeroAction` touch no gear.
+  - A finished crafting order can swap one weapon of a lord who waits in a town.
+- **Where gear shows.**
+  - Portraits use `CampaignUIHelper.GetCharacterCode`: the civilian set for a noncombatant, else the chosen set without the head slot and shields (`CampaignUIHelper.cs:2885-2913`).
+  - The encyclopedia hero page shows the civilian set of a noncombatant who leads no party, else the battle set, both without horse, harness and helmet. Child-age heroes get no model (`HeroViewModel.cs:47-75`).
+  - Gear written during `OnCharacterCreationIsOver` needs no visual refresh, because the main party visual is marked dirty before the event (`CharacterCreationState.cs:54-62`; inferred).

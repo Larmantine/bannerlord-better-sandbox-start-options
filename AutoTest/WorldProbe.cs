@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using SandboxStartCustomization.Applier;
 using SandboxStartCustomization.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Extensions;
 using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.Core;
 
 namespace SandboxStartCustomization.AutoTest
 {
@@ -14,7 +16,7 @@ namespace SandboxStartCustomization.AutoTest
     /// </summary>
     internal static class WorldProbe
     {
-        public static Dictionary<string, long> Read(StartReport report)
+        public static Dictionary<string, long> Read(StartReport report, OutfitTally outfits, IReadOnlyList<DressedRelative> dressed)
         {
             Hero player = Hero.MainHero;
             Clan clan = Clan.PlayerClan;
@@ -64,6 +66,26 @@ namespace SandboxStartCustomization.AutoTest
             actual["look_alikes"] = family.Count(member =>
                 everyone.Any(other => other != member && other.StaticBodyProperties == member.StaticBodyProperties));
 
+            // D-013: relatives are dressed for the start. The armor keys are left out without relatives, so a check fails as missing.
+            if (family.Count > 0)
+            {
+                actual["family_max_body_armor"] = family.Max(hero => BodyArmor(hero.BattleEquipment));
+                actual["family_max_civilian_body_armor"] = family.Max(hero => BodyArmor(hero.CivilianEquipment));
+            }
+
+            int comesOfAge = Campaign.Current.Models.AgeModel.HeroComesOfAge;
+            actual["family_minors_armed"] = family.Count(hero => hero.Age < comesOfAge && HasWeapon(hero.BattleEquipment));
+            // The outfitter's own counts prove nothing about the heroes, so compare what it wrote with what they wear now.
+            IReadOnlyList<DressedRelative> written = dressed ?? Array.Empty<DressedRelative>();
+            actual["outfit_checked"] = written.Count;
+            actual["outfit_mismatch"] = written.Count(relative =>
+                relative.Hero.BattleEquipment[EquipmentIndex.Body].Item != relative.BattleBody
+                || relative.Hero.CivilianEquipment[EquipmentIndex.Body].Item != relative.CivilianBody);
+            foreach (string key in OutfitTally.Keys)
+            {
+                actual["outfit." + key] = outfits?.Count(key) ?? 0;
+            }
+
             actual["start_type." + StartTypes.Normalize(Campaign.Current.AdvancedStartData?.GetStartType())] = 1;
             foreach (TextLine line in report?.Lines ?? Array.Empty<TextLine>())
             {
@@ -72,6 +94,24 @@ namespace SandboxStartCustomization.AutoTest
             }
 
             return actual;
+        }
+
+        private static long BodyArmor(Equipment set)
+        {
+            return set[EquipmentIndex.Body].Item?.ArmorComponent?.BodyArmor ?? 0;
+        }
+
+        private static bool HasWeapon(Equipment set)
+        {
+            for (int slot = (int)EquipmentIndex.Weapon0; slot <= (int)EquipmentIndex.Weapon3; slot++)
+            {
+                if (set[slot].Item != null)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static long Flag(bool value)

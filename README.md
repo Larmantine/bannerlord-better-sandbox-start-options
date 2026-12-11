@@ -1,6 +1,6 @@
 # Better Sandbox Start Options
 
-Version 0.9.0 (beta) for *Mount & Blade II: Bannerlord* 1.5.7. *War Sails* is optional.
+Version 0.9.1 (beta) for *Mount & Blade II: Bannerlord* 1.5.7. *War Sails* is optional.
 
 Bannerlord 1.5.7 added Advanced Starting Options to the sandbox start. This mod adds more options to that same screen: how many companions you start with, a spouse, children and siblings, which towns and castles you hold, your gold and your clan tier.
 
@@ -25,9 +25,9 @@ Start a new **Sandbox** campaign and open **Advanced Starting Options**. The new
 | --- | --- | --- | --- |
 | Scenarios | Unlock all start types | off, on | King, Vassal, Mercenary and Fleet Admiral can be chosen without a finished playthrough. |
 | Household | Companions | Vanilla, 0 to 8 | The total number of wanderer companions in your clan. Fewer than your start gives releases the newest ones, never a caravan leader. Numbers above your clan's companion limit are greyed out, with the reason. |
-| Household | Start married | off, on | A spouse of the other sex from your culture joins your clan and your party. |
-| Household | Children | 0 to 4 | Your children with your spouse, at your home. Shown only when you start married. Ages run from 1 up to the younger parent's age minus 18. |
-| Household | Siblings | 0 to 4 | Brothers and sisters in your clan, within 10 years of your age. Adults join your party. They share your late parents, who are added to your family tree. |
+| Household | Start married | off, on | A spouse of the other sex from your culture joins your clan and your party. Your spouse's gear fits your start, as yours does: a beggar's robe for Beggar, a town notable's outfit for Trader and Merchant Venturer, a lord's gear for Vassal, King and Fleet Admiral, and simple gear in the other starts. |
+| Household | Children | 0 to 4 | Your children with your spouse, at your home. Shown only when you start married. Ages run from 1 up to the younger parent's age minus 18. Their gear fits your start, as yours does: a beggar's robe for Beggar, a town notable's outfit for Trader and Merchant Venturer, a lord's gear for Vassal, King and Fleet Admiral, and simple gear in the other starts. Outside Vassal, King and Fleet Admiral starts, children under 18 wear simple clothes, or a beggar's robe in a Beggar start. At 14 the game itself gives them noble town clothes. |
+| Household | Siblings | 0 to 4 | Brothers and sisters in your clan, within 10 years of your age. Adults join your party. They share your late parents, who are added to your family tree. Their gear fits your start, as yours does: a beggar's robe for Beggar, a town notable's outfit for Trader and Merchant Venturer, a lord's gear for Vassal, King and Fleet Admiral, and simple gear in the other starts. Outside Vassal, King and Fleet Admiral starts, siblings under 18 wear simple clothes, or a beggar's robe in a Beggar start. At 14 the game itself gives them noble town clothes. |
 | Holdings | Towns, Castles | Vanilla, 0 to 4 | Fiefs of your kingdom, next to your other fiefs. Only King and Vassal starts receive fiefs. Fewer than your start gives returns the rest to their previous owners. |
 | Means | Gold | Vanilla, 0 to 250k | Replaces the gold your start type gives. |
 | Means | Clan tier | Vanilla, 0 to 6 | Raises your clan tier through renown. Tiers below your start type's minimum are greyed out, with the reason. |
@@ -44,6 +44,7 @@ Start a new **Sandbox** campaign and open **Advanced Starting Options**. The new
 ## Known limits (beta)
 
 - Family members come from your culture's lord templates. When none fits, a living lord of the right sex is copied and given a new face. If no lord of that sex exists at all, the member is skipped and the Your start window says how many.
+- Family gear is set once, at the start. At 14 the game itself gives every young relative noble teen clothes for town wear, and at 18 it does not change their gear. In a culture from another mod without its own outfits, relatives get the game's default creation outfit, as a player of that culture does; in a Trader start without a town notable of their sex, simple creation gear. If no fitting outfit exists at all, a relative keeps the gear the game gave it, and the Your start window says how many.
 - The game's marriage rules can refuse a spouse. The window then says so, and no children are added.
 - Other mods that change the sandbox start may conflict.
 - Texts are in English.

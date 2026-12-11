@@ -311,8 +311,9 @@ namespace SandboxStartCustomization.AutoTest
 
         private void ProbeAndFinish()
         {
-            StartReport report = Campaign.Current.GetCampaignBehavior<SscStartApplierBehavior>()?.LastReport;
-            Dictionary<string, long> actual = WorldProbe.Read(report);
+            SscStartApplierBehavior applier = Campaign.Current.GetCampaignBehavior<SscStartApplierBehavior>();
+            StartReport report = applier?.LastReport;
+            Dictionary<string, long> actual = WorldProbe.Read(report, applier?.LastOutfits, applier?.LastDressed);
             CheckResult checks = ScenarioCheck.Evaluate(_scenario.Expectations, actual);
 
             _lines.AddRange(actual

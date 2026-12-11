@@ -16,3 +16,8 @@ P1-release-01,claude-sonnet-5-5,claude-code-subagent,reviewer,22,345705,2471142,
 P1-release-01,claude-sonnet-5-5,claude-code-subagent,gatekeeper,6,121386,176436,2807,transcript
 P1-publish-01,claude-opus-5-5,claude-code-desktop,planner+implementer,18,160539,5896691,94631,transcript
 P1-publish-01,claude-sonnet-5-5,claude-code-subagent,gatekeeper,6,106936,197881,2356,transcript
+P1-gear-01,claude-opus-5-5,claude-code-desktop,planner+implementer,123,1277244,32670988,245940,transcript
+P1-gear-01,claude-opus-5-5,claude-code-workflow,research,1068,2839185,230540398,1146062,transcript
+P1-gear-01,claude-opus-5-5,claude-code-workflow,plan-checker,568,1889250,100646263,724025,transcript
+P1-gear-01,claude-opus-5-5,claude-code-workflow,reviewer,106,393132,11746439,89223,transcript
+P1-gear-01,claude-sonnet-5-5,claude-code-subagent,gatekeeper,4,57826,159598,2432,transcript

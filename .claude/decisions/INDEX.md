@@ -14,3 +14,5 @@ One line per decision: line number in the ledger and title. Read only the lines 
 - D-010 (L113): First release version and package
 - D-011 (L124): Public GitHub repository
 - D-012 (L138): Nexus Mods release through ChatGPT
+- D-013 (L151): Relatives' gear follows the start type
+- D-014 (L169): Deploy 0.9.1 for the R3 runs

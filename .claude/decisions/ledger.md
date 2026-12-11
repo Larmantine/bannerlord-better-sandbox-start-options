@@ -147,3 +147,32 @@ T3 - Accepted - owner, 2026-12-09 ("i want the prompt for chat to publish on nex
 
 ### Reason
 The owner asked for it. Nexus Mods is where Bannerlord players look for mods. The agent works in the owner's account, so the owner keeps the last click.
+
+## D-013 - Relatives' gear follows the start type
+
+T2 - Accepted - owner, 2026-12-11 ("spouses and siblings should not get endgame gear. gear level should be tied to start. if beggars - u wont have lamellar armor but rags and so on, current gear should only apply for vassal and above starts"; card answers "Like your own start (Recommended)", "Children too", "0.9.1 (Recommended)")
+
+### Choice
+1. Every relative the mod creates (spouse, siblings, children, late parents) is dressed the way vanilla dresses the player in that start type:
+   - `beggar`: vanilla's beggar outfit, `aso_beggar_robe`, with `aso_beggar_sword` for grown relatives.
+   - `default`, `mercenary`, `outlaw`, and start types the mod does not know (vanilla gives those players their creation gear too): a character-creation outfit of the player's culture and the relative's sex.
+   - `trader`, `merchantventurer`: the outfit of a same-sex town notable of the player's culture.
+   - `vassal`, `king`, `fleetadmiral`: today's lord gear (D-007), unchanged.
+2. Children under 18 in the starts below vassal wear plain clothes in both sets, with no weapon and no horse: vanilla's character-creation child clothes of the player's culture (`player_char_creation_childhood_age_*` under 14, `player_char_creation_education_age_*` from 14; refined while planning, since every culture has both sexes of these). Beggar children wear the beggar robe. Vanilla still gives every hero who turns 14 noble teen clothes (civilian set); the mod does not undo that (owner accepted).
+3. The templates stay lord characters (D-007; marriage needs `IsLord`). The gear is replaced right after each hero is created.
+4. Version 0.9.1. If 0.9.0 is not on Nexus Mods yet, the owner uploads 0.9.1 instead (D-012).
+5. Phase 1 listed equipment as out of scope (`docs/plans/phase-1-household-holdings.md`). The owner's request settles that T3; the plan and the design doc are updated.
+
+### Reason
+The lord templates and copied ladies carry T5-T6 armor and warhorses, so a beggar's family wore lamellar. Mirroring vanilla's own per-start gear gives one rule a player can predict, with no new data. Facts: `docs/notes/api-facts-1.5.7.md` section 16 (research workflow `gear-tier-research`, 155 of 161 facts confirmed, corrections applied).
+
+## D-014 - Deploy 0.9.1 for the R3 runs
+
+T3 - Accepted - owner, 2026-12-11 (card answer "Yes, deploy 0.9.1 (Recommended)")
+
+### Choice
+1. The R3 runs of the gear step (`docs/plans/gear-tiers.md`) may deploy 0.9.1 over the deployed 0.9.0 with `scripts\r3.ps1 -Deploy`, the game closed. D-006's word covered the 2026-12-09 work only (release plan S13).
+2. The owner's R4 walks the whole checklist on 0.9.1, the version to upload (D-013 item 4), instead of on 0.9.0.
+
+### Reason
+R3 refuses a game DLL that differs from the build, so testing 0.9.1 in game needs a deploy. 0.9.0 is not uploaded yet, so checking 0.9.0 by hand would be spent on a version that will not ship.

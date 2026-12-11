@@ -26,6 +26,7 @@ namespace SandboxStartCustomization.Applier
         private readonly uint _seed;
         private readonly SeededRandom _random;
         private int _familySkipped;
+        private RelativeOutfitter _outfitter;
 
         public PlanExecutor(WorldIndex index, StartReport report, uint seed)
         {
@@ -34,6 +35,12 @@ namespace SandboxStartCustomization.Applier
             _seed = seed;
             _random = new SeededRandom(seed ^ 0xA5A5A5A5u);
         }
+
+        /// <summary>How the created relatives were dressed (D-013). Read by R3 through the applier; not saved.</summary>
+        public OutfitTally Outfits { get; } = new OutfitTally();
+
+        /// <summary>The relatives the outfitter dressed, with the Body items it gave them. Read by R3; not saved.</summary>
+        public List<DressedRelative> Dressed { get; } = new List<DressedRelative>();
 
         public void Execute(StartPlan plan)
         {
@@ -44,6 +51,12 @@ namespace SandboxStartCustomization.Applier
             if (_familySkipped > 0)
             {
                 _report.Add(TextIds.ReportFamilySkipped, TextArg.Of("COUNT", _familySkipped));
+            }
+
+            int gearKept = Outfits.Count(OutfitTally.Missing);
+            if (gearKept > 0)
+            {
+                _report.Add(TextIds.ReportGearKept, TextArg.Of("COUNT", gearKept));
             }
 
             // What vanilla does after it applies a start type (facts section 9).
@@ -170,6 +183,7 @@ namespace SandboxStartCustomization.Applier
 
             Hero player = Hero.MainHero;
             Settlement home = Clan.PlayerClan.HomeSettlement ?? player.HomeSettlement;
+            _outfitter = new RelativeOutfitter(plan.Gear, player.Culture, _random, Outfits, Dressed);
 
             Hero father = player.Father;
             Hero mother = player.Mother;
@@ -279,6 +293,7 @@ namespace SandboxStartCustomization.Applier
             parent.SetDeathDay(CampaignTime.YearsFromNow(-plan.DiedYearsAgo));
             GiveFreshFace(parent, copiedFromLord);
             LogCreated("late parent", parent, template);
+            _outfitter.Dress(parent, plan.BornYearsAgo - plan.DiedYearsAgo);
             return parent;
         }
 
@@ -305,9 +320,10 @@ namespace SandboxStartCustomization.Applier
             hero.Mother = mother;
             hero.Father = father;
             GiveFreshFace(hero, copiedFromLord);
+            LogCreated("relative", hero, template);
+            _outfitter.Dress(hero, plan.Age);
             Place(hero, plan.JoinsParty ? null : home);
             hero.SetHasMet();
-            LogCreated("relative", hero, template);
             return hero;
         }
 
@@ -329,6 +345,7 @@ namespace SandboxStartCustomization.Applier
                 return null;
             }
 
+            _outfitter.Dress(spouse, plan.Age);
             Place(spouse, null);
             spouse.SetHasMet();
             MarriageAction.Apply(Hero.MainHero, spouse, showNotification: false);

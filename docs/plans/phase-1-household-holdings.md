@@ -13,7 +13,7 @@ The game applies them at the end of character creation. Untouched options keep t
 
 - Custom Gauntlet prefabs or views (P2). P1 uses only the vanilla panel's own widgets.
 - Picking exact fiefs or exact family members (P2). Point-buy creation (P3). Presets (P4).
-- Troop composition, equipment, ships. War Sails start types get Household and Means only, until step 1 checks them.
+- Troop composition, equipment, ships. (Since v0.9.1, the gear of created relatives follows the start type: D-013, `docs/plans/gear-tiers.md`.) War Sails start types get Household and Means only, until step 1 checks them.
 - Harmony or any new dependency.
 
 ## Steps

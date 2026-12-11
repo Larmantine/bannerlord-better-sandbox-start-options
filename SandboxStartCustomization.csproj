@@ -8,7 +8,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>BetterSandboxStartOptions</AssemblyName>
     <RootNamespace>SandboxStartCustomization</RootNamespace>
-    <Version>0.9.0</Version>
+    <Version>0.9.1</Version>
     <GameVersion>1.5.7.125802</GameVersion>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <!-- D-010: the pdb ships, so stack traces and the pdb name /_/ instead of this folder. -->

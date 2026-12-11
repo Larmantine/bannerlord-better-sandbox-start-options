@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
+using SandboxStartCustomization.Core;
 using SandboxStartCustomization.Core.AutoTest;
 using SandboxStartCustomization.Core.Logging;
 using Xunit;
@@ -59,6 +60,27 @@ namespace SandboxStartCustomization.Tests
             }
 
             Assert.True(checkedIds > 0, "no scenario checks a report line");
+        }
+
+        /// <summary>A missing outfit key counts as 0 too, so every one a scenario names must be a tally key (D-013).</summary>
+        [Fact]
+        public void Every_outfit_key_a_scenario_expects_is_a_tally_key()
+        {
+            string[] files = Directory.GetFiles(Path.Combine(TestFiles.Root(), "scripts", "r3-scenarios"), "*.txt");
+
+            int checkedKeys = 0;
+            foreach (string file in files)
+            {
+                Scenario scenario = Scenario.Parse(Path.GetFileNameWithoutExtension(file), File.ReadAllLines(file));
+                foreach (Expectation expectation in scenario.Expectations.Where(item => item.Key.StartsWith("outfit.", StringComparison.Ordinal)))
+                {
+                    string key = expectation.Key.Substring("outfit.".Length);
+                    Assert.True(OutfitTally.Keys.Contains(key), Path.GetFileName(file) + " expects an unknown outfit key: " + key);
+                    checkedKeys++;
+                }
+            }
+
+            Assert.True(checkedKeys > 0, "no scenario checks an outfit");
         }
     }
 }

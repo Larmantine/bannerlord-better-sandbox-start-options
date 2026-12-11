@@ -65,11 +65,13 @@ We build one phase at a time (`docs/design.md#phases`). We advance only after R1
 | Check how ASO options, providers and strings work | `docs/notes/api-facts-1.5.7.md#1-advanced-starting-options-aso` |
 | Check what each vanilla start type gives | `docs/notes/api-facts-1.5.7.md#6-start-types-and-what-vanilla-gives` |
 | Check the event order at the end of character creation | `docs/notes/api-facts-1.5.7.md#7-character-creation-over-event-order` |
+| Check how heroes get and keep gear | `docs/notes/api-facts-1.5.7.md#16-equipment-d-013` |
 | Execute or check Phase 1 | `docs/plans/phase-1-household-holdings.md#steps` |
 | Check recorded decisions | `.claude/decisions/INDEX.md`, then that entry's lines only |
 | Check roles, quota and who does what | `docs/RULES.md` |
 | Check current state and next step | `docs/STATE.md` |
 | Prepare or check a release | `docs/plans/release-0.9.0.md` |
+| Execute or check the gear change (v0.9.1) | `docs/plans/gear-tiers.md` |
 | Log or read development statistics | `docs/dev-stats/README.md` |
 | Run the gatekeeper | `.claude/skills/grill-me/SKILL.md` |
 | Check a plan-check or review finding | `.claude/skills/catwoman/SKILL.md` |

@@ -69,6 +69,7 @@ Shown in the sketch `artifacts/ui-sketches/phase-1-aso.html`. Values are list it
 | Companion cap (tier + 3) | Items above the cap disabled with the reason (D-004); tooltip |
 | Fewer companions than the start gives releases the newest | `SSC_Companions` tooltip; report line naming each released companion |
 | Children need a spouse | Children row hidden while spouse is off; tooltip on spouse |
+| Relatives' gear follows the start type, minors wear simple clothes (D-013, v0.9.1) | Start married, Children and Siblings tooltips; report line when a relative keeps its gear |
 | Children need a player aged 19 or more | Children tooltip; report line when no child fits |
 | Fiefs only for King and Vassal starts | Holdings items other than Vanilla disabled with the reason for other start types |
 | Fiefs come only from your kingdom; fewer may exist | Tooltip; report line with the shortfall |

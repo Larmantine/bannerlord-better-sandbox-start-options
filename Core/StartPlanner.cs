@@ -36,7 +36,7 @@ namespace SandboxStartCustomization.Core
                 MeansPlanner.Plan(request.Gold, request.ClanTier, world.ClanTier, report),
                 HoldingsPlanner.Plan(request.Towns, request.Castles, world.Holdings, report),
                 CompanionPlanner.Plan(request.Companions, world.Companions, world.MainPartyInSettlement, report),
-                FamilyPlanner.Plan(request.Spouse, request.Children, request.Siblings, world.Player, new SeededRandom(seed), report));
+                FamilyPlanner.Plan(StartTypes.Gear(request.StartType), request.Spouse, request.Children, request.Siblings, world.Player, new SeededRandom(seed), report));
         }
     }
 }

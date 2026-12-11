@@ -87,6 +87,25 @@ namespace SandboxStartCustomization.Tests
             Assert.Contains("{OPTION}", Text(TextIds.ReportIgnored));
             Assert.Contains("{CLAN}", Text(TextIds.ReportFiefReturned));
             Assert.Contains("{MOTHER}", Text(TextIds.ReportParents));
+            Assert.Contains("{COUNT}", Text(TextIds.ReportGearKept));
+        }
+
+        /// <summary>Show every rule: each family option names the gear of every start (D-013), and minors' clothes where minors exist.</summary>
+        [Theory]
+        [InlineData(OptionIds.Spouse, false)]
+        [InlineData(OptionIds.Children, true)]
+        [InlineData(OptionIds.Siblings, true)]
+        public void Family_options_tell_the_gear_rule(string optionId, bool hasMinors)
+        {
+            string text = Text("str_campaign_starting_options_description." + optionId);
+
+            foreach (string word in new[] { "gear", "Beggar", "Trader", "Merchant Venturer", "Vassal", "King", "Fleet Admiral", "simple gear in the other starts" })
+            {
+                Assert.Contains(word, text);
+            }
+
+            Assert.Equal(hasMinors, text.Contains("under 18 wear simple clothes, or a beggar's robe in a Beggar start"));
+            Assert.Equal(hasMinors, text.Contains("At 14 the game itself gives them noble town clothes."));
         }
 
         private static void AssertText(string id)

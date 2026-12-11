@@ -26,3 +26,18 @@ expect.look_alikes = 0
 expect.report.str_ssc_report_family_skipped = 0
 expect.report.str_ssc_report_ignored = 0
 expect.report.str_ssc_report_error = 0
+# D-013, Default start: creation gear. Seed 1003 gives 7 adults (spouse 39, siblings 44, 40, 36, 27, two late parents)
+# and children 13, 11 and 6 (docs/plans/gear-tiers.md step 5).
+expect.outfit.creation_adult = 7
+expect.outfit.child_clothes = 3
+expect.outfit.teen_clothes = 0
+expect.outfit.keep = 0
+expect.outfit.missing = 0
+expect.outfit.creation_default = 0
+expect.outfit.notable_none = 0
+expect.report.str_ssc_report_gear_kept = 0
+expect.family_max_body_armor <= 16
+expect.family_minors_armed = 0
+# What each dressed relative wears now matches what the outfitter gave it (review S17).
+expect.outfit_checked = 10
+expect.outfit_mismatch = 0

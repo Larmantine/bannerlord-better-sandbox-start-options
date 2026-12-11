@@ -69,3 +69,15 @@ Add at most 10 lines per step. Never rewrite old lines. Never read this file in 
 - The commit was re-authored before the push with the owner's GitHub login and noreply address (repository-local), as D-011 item 3 says.
 - Gatekeeper after: MATCHED. Its one check, the commit author, is what the re-author settles (D-011 item 3). Next step: HARNESS NO, GRILL-ME NO.
 - Push: one commit to the new public repository (D-011).
+
+## P1-gear-01 - 2026-12-11
+- Owner: "spouses and siblings should not get endgame gear. gear level should be tied to start. if beggars - u wont have lamellar armor but rags and so on, current gear should only apply for vassal and above starts".
+- Gatekeeper before: HARNESS YES, GRILL-ME YES. Open for the owner: gear of the starts between beggar and vassal; scope (spouse, siblings, children, late parents); version. To check in the game: anything that re-equips these heroes later.
+- Research workflow `gear-tier-research` (4 readers, 4 adversarial checkers): vanilla player gear per start type, gear sources by social level, hero equipment mechanics, this repository.
+- Research: 161 facts, 155 confirmed, 5 refuted and corrected, 1 unclear (a file-history note). Facts section 16 written. Cause: the spouse is a lord template or a copied lady, and siblings and children copy their same-sex parent's template, so all carry T5-T6 gear.
+- Owner (D-013): "Like your own start (Recommended)", "Children too", "0.9.1 (Recommended)". Plan `docs/plans/gear-tiers.md`; plan-check workflow `gear-plan-check` (fact checker, process checker, Catwoman per checker).
+- Plan-check round 2 NOT READY (one Medium, rated Low by Catwoman; S11-S15 fixed: exact R3 counts from the seeded planner, a teen in trader, texts, rerun rule). Round 3 READY (S16 Low). Owner D-014: deploy 0.9.1 for R3.
+- Code: Core/Outfits.cs (StartGear, Outfits.For, CreationOutfitIds, OutfitTally), StartTypes.Gear, FamilyPlan.Gear; Applier/RelativeOutfitter.cs; executor calls; probe keys; scenarios beggar-family, vassal-family, trader family. Version 0.9.1. R1 green, 360 tests.
+- R3 waits: the owner's BLSE launcher is open and r3.ps1 refuses while any Bannerlord process runs. Review workflow `gear-code-review` running.
+- Review `gear-code-review` (Batman, Joker, Catwoman): 1 Medium (R3 trusted the tally; now outfit_checked/outfit_mismatch read the heroes) and 5 Low fixed as S17-S22, 1 rejected. R1 green, 360 tests.
+- R3 -Deploy (D-014): 7 of 7 PASS, log check ok. Package v0.9.1, SHA256 25BD5F38...93BC, zip DLL = deployed DLL. Nexus prompt 0.9.1 written. Gatekeeper after: MATCHED. Retro 2026-12-11-gear-tiers.md.

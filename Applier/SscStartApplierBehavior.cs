@@ -27,6 +27,12 @@ namespace SandboxStartCustomization.Applier
         /// <summary>The report of this campaign's start, kept after the popup clears <c>_pendingReport</c>. Read by R3 (D-006); not saved.</summary>
         internal StartReport LastReport { get; private set; }
 
+        /// <summary>How this campaign's start dressed the created relatives (D-013). Read by R3; not saved.</summary>
+        internal OutfitTally LastOutfits { get; private set; }
+
+        /// <summary>The relatives this start dressed, with the Body items they got. Read by R3; not saved.</summary>
+        internal IReadOnlyList<DressedRelative> LastDressed { get; private set; }
+
         public override void RegisterEvents()
         {
             CampaignEvents.OnCharacterCreationIsOverEvent.AddNonSerializedListener(this, OnCharacterCreationIsOver);
@@ -53,6 +59,8 @@ namespace SandboxStartCustomization.Applier
         private void Apply()
         {
             var report = new StartReport();
+            var outfits = new OutfitTally();
+            var dressed = new List<DressedRelative>();
             try
             {
                 AdvancedStartOptionsData data = Campaign.Current.AdvancedStartData;
@@ -67,7 +75,10 @@ namespace SandboxStartCustomization.Applier
                     uint seed = Campaign.Current.Options.Seed ^ SeedSalt;
                     StartPlan plan = StartPlanner.Create(request, world, seed, report);
                     BugReportLog.Write(() => DescribePlan(plan));
-                    new PlanExecutor(index, report, seed).Execute(plan);
+                    var executor = new PlanExecutor(index, report, seed);
+                    outfits = executor.Outfits;
+                    dressed = executor.Dressed;
+                    executor.Execute(plan);
                 }
             }
             catch (Exception exception)
@@ -78,6 +89,8 @@ namespace SandboxStartCustomization.Applier
             }
 
             LastReport = report;
+            LastOutfits = outfits;
+            LastDressed = dressed;
             _pendingReport = report.IsEmpty ? null : report;
         }
 
@@ -101,7 +114,7 @@ namespace SandboxStartCustomization.Applier
                 + ", home " + (plan.Holdings.NewHomeId ?? "kept")
                 + ", companions released " + plan.Companions.Release.Count + ", added " + plan.Companions.Add
                 + ", spouse " + (family.Spouse != null ? 1 : 0) + ", children " + family.Children.Count
-                + ", siblings " + family.Siblings.Count + ", late parents " + family.Parents.Count;
+                + ", siblings " + family.Siblings.Count + ", late parents " + family.Parents.Count + ", gear " + family.Gear;
         }
 
         /// <summary>The first campaign ticks run even while paused, inside the map state (facts section 7).</summary>

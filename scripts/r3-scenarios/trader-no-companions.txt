@@ -4,9 +4,33 @@ setup.culture = aserai
 option.Seed = 1005
 option.StartType = trader
 option.SSC_Companions = ssc_companions_0
+# D-013: a trader's family wears a town notable's outfit, minors simple clothes. Seed 1005 gives a spouse of 25,
+# a child of 2, sisters of 16 and 10, and two late parents (docs/plans/gear-tiers.md step 5).
+option.SSC_Spouse = true
+option.SSC_Children = ssc_children_1
+option.SSC_Siblings = ssc_siblings_2
 expect.start_type.trader = 1
 expect.companions = 1
 expect.report.str_ssc_report_companion_released = 1
 expect.report.str_ssc_report_companions_kept = 1
 expect.report.str_ssc_report_ignored = 0
 expect.report.str_ssc_report_error = 0
+expect.spouse = 1
+expect.children = 1
+expect.siblings = 2
+expect.parents_dead = 2
+expect.look_alikes = 0
+expect.report.str_ssc_report_family_skipped = 0
+expect.outfit.notable_adult = 3
+expect.outfit.teen_clothes = 1
+expect.outfit.child_clothes = 2
+expect.outfit.keep = 0
+expect.outfit.missing = 0
+expect.outfit.creation_default = 0
+expect.outfit.notable_none = 0
+expect.report.str_ssc_report_gear_kept = 0
+expect.family_max_body_armor <= 14
+expect.family_minors_armed = 0
+# What each dressed relative wears now matches what the outfitter gave it (review S17).
+expect.outfit_checked = 6
+expect.outfit_mismatch = 0

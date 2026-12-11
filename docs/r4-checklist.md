@@ -2,12 +2,12 @@
 
 Skeleton written in plan step 2 from `Core\OptionCatalog.cs`; steps 5 and 6 add details; the owner signs it in step 7.
 
-**Setup.** Close the game. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\r1.ps1 -Deploy`. In the launcher enable *Sandbox Start Customization* after Sandbox (and War Sails, if owned). Each check starts a new game: Sandbox, then **Advanced**.
+**Setup.** Close the game. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\r1.ps1 -Deploy`. In the launcher enable *Better Sandbox Start Options* after Sandbox (and War Sails, if owned). Each check starts a new game: Sandbox, then **Advanced**.
 Mark each line `ok` or `FAIL: what you saw`.
 
-## 0. Release 0.9.0 (D-008 to D-010)
+## 0. Release 0.9.1 (D-008 to D-010, D-013, D-014)
 
-- [ ] R1. The launcher lists "Better Sandbox Start Options" v0.9.0 once, and no "Sandbox Start Customization". Tick it.
+- [ ] R1. The launcher lists "Better Sandbox Start Options" v0.9.1 once, and no "Sandbox Start Customization". Tick it.
 - [ ] R2. After one sandbox start, `Documents\Mount and Blade II Bannerlord\Logs\BetterSandboxStartOptions\` holds a `session-...log`. It names the start type and your options, and shows `<user>` or `<profile>` where your name or folders would be.
 - [ ] R3. Not covered by the unattended R3 run: section A (screen), B (screen rules), D10 (popup on screen) and E (save and load).
 
@@ -54,6 +54,13 @@ For each start type, compare with `docs/notes/api-facts-1.5.7.md` section 6: com
 - [ ] D8. Gold: each amount replaces the start type's gold.
 - [ ] D9. Clan tier 6 with King: tier 6. Clan tier 3 with Default: tier 3, and Companions up to 6 can be chosen.
 - [ ] D10. The "Your start" popup appears once on the campaign map and lists what was applied and every shortfall.
+- [ ] D11. Gear (D-013), Start married and Siblings 2 each time; open each relative in the encyclopedia and the party screen:
+  - [ ] D11a. Beggar: every relative wears the beggar robe; adults carry only the beggar's sword.
+  - [ ] D11b. Default: adults wear simple character-creation gear of your culture (no plate, no lamellar).
+  - [ ] D11c. Trader: adults wear a town notable's outfit of your culture.
+  - [ ] D11d. Vassal: relatives wear lord gear, as before 0.9.1.
+  - [ ] D11e. Default, Children 4, character aged 35 or more: a child under 14 wears simple child clothes, no weapon.
+  - [ ] D11f. Same start: a child or sibling aged 14 to 17 wears simple teen clothes, no weapon (siblings: character aged 20 to 27).
 
 ## E. Save and load
 

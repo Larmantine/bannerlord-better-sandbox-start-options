@@ -41,15 +41,20 @@ namespace SandboxStartCustomization.Core
 
     public sealed class FamilyPlan
     {
-        public static readonly FamilyPlan None = new FamilyPlan(null, new PlannedHero[0], new PlannedHero[0], new PlannedParent[0]);
+        /// <summary>No one to create, so the gear does not matter: <see cref="StartGear.Lord"/> changes nothing.</summary>
+        public static readonly FamilyPlan None = new FamilyPlan(StartGear.Lord, null, new PlannedHero[0], new PlannedHero[0], new PlannedParent[0]);
 
-        public FamilyPlan(PlannedHero spouse, IReadOnlyList<PlannedHero> children, IReadOnlyList<PlannedHero> siblings, IReadOnlyList<PlannedParent> parents)
+        public FamilyPlan(StartGear gear, PlannedHero spouse, IReadOnlyList<PlannedHero> children, IReadOnlyList<PlannedHero> siblings, IReadOnlyList<PlannedParent> parents)
         {
+            Gear = gear;
             Spouse = spouse;
             Children = children;
             Siblings = siblings;
             Parents = parents;
         }
+
+        /// <summary>The gear of the start type, which every created relative follows (D-013).</summary>
+        public StartGear Gear { get; }
 
         /// <summary>The spouse to create, or null.</summary>
         public PlannedHero Spouse { get; }
@@ -79,7 +84,7 @@ namespace SandboxStartCustomization.Core
         /// <summary>A parent's age at the birth of the oldest child is coming of age plus 0 to this many years.</summary>
         public const int MaxParentAgeGapAboveComingOfAge = 12;
 
-        public static FamilyPlan Plan(bool spouse, int children, int siblings, PlayerInfo player, SeededRandom random, StartReport report)
+        public static FamilyPlan Plan(StartGear gear, bool spouse, int children, int siblings, PlayerInfo player, SeededRandom random, StartReport report)
         {
             PlannedHero plannedSpouse = null;
             var plannedChildren = new List<PlannedHero>();
@@ -112,7 +117,7 @@ namespace SandboxStartCustomization.Core
                 parents.Add(PlanParent(true, youngest, oldest, player.ComingOfAge, random));
             }
 
-            var plan = new FamilyPlan(plannedSpouse, plannedChildren, plannedSiblings, parents);
+            var plan = new FamilyPlan(gear, plannedSpouse, plannedChildren, plannedSiblings, parents);
             return plan.IsEmpty ? FamilyPlan.None : plan;
         }
 

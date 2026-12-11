@@ -98,6 +98,9 @@ namespace SandboxStartCustomization.Core
         /// <summary>Family members not created: {COUNT}. No lord template fits your culture.</summary>
         public const string ReportFamilySkipped = "str_ssc_report_family_skipped";
 
+        /// <summary>Relatives who kept their own gear: {COUNT}. No fitting outfit was found.</summary>
+        public const string ReportGearKept = "str_ssc_report_gear_kept";
+
         /// <summary>The start was not fully applied because of an error: {ERROR}</summary>
         public const string ReportError = "str_ssc_report_error";
     }
